@@ -1,0 +1,8 @@
+{
+  "name": "javaorai-uniapp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:h5": "echo \"Use HBuilderX or uni cli for full build\""
+  }
+}

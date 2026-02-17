@@ -1,0 +1,22 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": "登录"
+      }
+    },
+    {
+      "path": "pages/feed/feed",
+      "style": {
+        "navigationBarTitleText": "AI 每日内容"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "JavaOrAI",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f3f7ff"
+  }
+}

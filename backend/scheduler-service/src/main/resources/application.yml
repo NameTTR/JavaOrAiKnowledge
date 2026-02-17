@@ -1,0 +1,84 @@
+server:
+  port: ${SERVER_PORT:8086}
+
+spring:
+  application:
+    name: scheduler-service
+  cloud:
+    openfeign:
+      client:
+        config:
+          ai-service:
+            connectTimeout: 5000
+            readTimeout: 240000
+          review-service:
+            connectTimeout: 3000
+            readTimeout: 30000
+          content-service:
+            connectTimeout: 3000
+            readTimeout: 30000
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:nacos:8848}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:public}
+      config:
+        file-extension: yaml
+    sentinel:
+      transport:
+        dashboard: ${SENTINEL_DASHBOARD:sentinel-dashboard:8858}
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+
+schedule:
+  daily-cron: ${DAILY_CRON:0 0 8,14,21 * * *}
+  random:
+    window-days: ${RANDOM_WINDOW_DAYS:14}
+    max-regenerate-attempts: ${RANDOM_MAX_REGENERATE_ATTEMPTS:5}
+    recent-title-size: ${RANDOM_RECENT_TITLE_SIZE:20}
+    weight:
+      tech-stack: ${RANDOM_WEIGHT_TECH_STACK:30}
+      framework: ${RANDOM_WEIGHT_FRAMEWORK:40}
+      business-solution: ${RANDOM_WEIGHT_BUSINESS_SOLUTION:30}
+    tech-stacks:
+      - "Spring Cloud Alibaba + MySQL + Redis + Elasticsearch"
+      - "Gateway + JWT + RBAC + OpenFeign"
+      - "Nacos + Sentinel + Seata + Prometheus"
+      - "Docker + Nginx + Vue + UniApp"
+      - "Async messaging + MQ + search indexing"
+    frameworks:
+      - "Spring Cloud Gateway"
+      - "OpenFeign + LoadBalancer"
+      - "Sentinel rate limiting and fallback"
+      - "Seata AT transaction design"
+      - "Spring Security + JWT in microservices"
+      - "Elasticsearch index and retrieval strategy"
+      - "Micrometer tracing with Zipkin"
+      - "Prometheus metrics design"
+      - "MyBatis-Plus for service persistence"
+    business-solutions:
+      - "High concurrency order creation and payment consistency"
+      - "Recommendation feed with realtime and offline mix"
+      - "Content moderation pipeline with async audit"
+      - "Knowledge base retrieval and multi-stage ranking"
+      - "User growth campaign with anti-abuse controls"
+      - "Cross-border promotion with geo routing and cache"
+      - "AI-generated article lifecycle governance"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: ${ZIPKIN_ENDPOINT:http://zipkin:9411/api/v2/spans}
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-and-use-env}
+    expire-ms: 86400000
